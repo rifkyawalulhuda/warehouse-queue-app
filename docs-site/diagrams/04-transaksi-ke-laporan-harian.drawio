@@ -1,0 +1,104 @@
+<mxfile host="app.diagrams.net" agent="warehouse-queue-docs" version="24.7.17" type="device">
+  <diagram id="04-transaksi-ke-laporan-harian" name="04-transaksi-ke-laporan-harian">
+    <mxGraphModel dx="1600" dy="940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="940" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="Dari Transaksi Pekerjaan ke Daily Job Activity" style="text;html=1;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="22" width="1000" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="Laporan tidak menyimpan angka. Semua nilai dihitung ulang dari transaksi setiap kali halaman dibuka." style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="60" y="56" width="1200" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="SIKLUS TRANSAKSI" style="text;html=1;align=left;fontSize=12;fontStyle=1;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="90" y="110" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="DRAFT&lt;br&gt;belum ada startAt" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=15;fontStyle=1;fontColor=#0f172a;fillColor=#f1f5f9;strokeColor=#94a3b8;" vertex="1" parent="1">
+          <mxGeometry x="90" y="190" width="200" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="PROSES&lt;br&gt;startAt terisi" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=15;fontStyle=1;fontColor=#0f172a;fillColor=#dbeafe;strokeColor=#3b82f6;" vertex="1" parent="1">
+          <mxGeometry x="390" y="190" width="200" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="SELESAI&lt;br&gt;finishAt &amp;gt; startAt" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=15;fontStyle=1;fontColor=#0f172a;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="690" y="190" width="210" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="BATAL&lt;br&gt;alasan wajib" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=15;fontStyle=1;fontColor=#0f172a;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="390" y="430" width="200" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Confirm&lt;br&gt;startAt wajib" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="Finish&lt;br&gt;finishAt wajib" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n5" target="n6">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="Reopen (ADMIN)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n6" target="n5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="795" y="340" />
+              <mxPoint x="490" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="Batal (ADMIN)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#dc2626;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n5" target="n7">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n12" value="Aturan transaksi&lt;br&gt;&lt;br&gt;• Manpower: employeeId wajib, posisi TALLYMAN / OPR_FORKLIFT, truckType + qty.&lt;br&gt;• Picking / stuffing: totalDo atau totalMember.&lt;br&gt;• Satu karyawan tidak boleh punya dua transaksi PROSES yang beririsan (422 EMPLOYEE_OVERLAP).&lt;br&gt;• Waktu disimpan sebagai wall-clock UTC; jam yang diketik = jam yang dibaca.&lt;br&gt;• Jenis pekerjaan boleh diubah saat edit; pindah keluarga membuang field lama." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="90" y="580" width="600" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="PIPELINE LAPORAN (READ-ONLY)" style="text;html=1;align=left;fontSize=12;fontStyle=1;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="960" y="110" width="420" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="n14" value="JobTransaction&lt;br&gt;sumber kebenaran" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=13;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="960" y="160" width="560" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="n15" value="transactionDate = tanggal startAt&lt;br&gt;dipakai mengelompokkan laporan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=13;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="960" y="250" width="560" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="n16" value="DailyJobActivity&lt;br&gt;header unik per tanggal (activityDate)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=13;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="960" y="340" width="560" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="n17" value="Rakit saat dibuka: sesi manpower per karyawan,&lt;br&gt;pasangan TALLY + OPERATOR, picking &amp;amp; stuffing per transaksi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=13;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="960" y="430" width="560" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="n18" value="Ringkasan unit: CDD/CDE → CDD/CDE; WB/FUSO/OTHER → WINGBOX;&lt;br&gt;FT20/FT40 → CONTAINER (dipisah RECEIVING dan DELIVERY)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=13;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="960" y="526" width="560" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="n19" value="Lembar read-only → Print A4 landscape / Export Excel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=13;fontColor=#14532d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="622" width="560" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n14" target="n15">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n15" target="n16">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n16" target="n17">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n17" target="n18">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n18" target="n19">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n25" value="Hanya PROSES dan SELESAI yang masuk lembar.&lt;br&gt;DRAFT belum punya startAt; BATAL berarti pekerjaan tidak terjadi." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="960" y="710" width="560" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n26" value="Status laporan diturunkan otomatis&lt;br&gt;KOSONG · BERJALAN · SELESAI · BATAL" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="960" y="810" width="560" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="n27" value="Satu-satunya field manual: notes.&lt;br&gt;Tidak ada input angka di halaman laporan." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="90" y="810" width="600" height="54" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

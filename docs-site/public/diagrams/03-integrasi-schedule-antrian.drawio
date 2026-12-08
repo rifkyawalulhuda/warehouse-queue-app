@@ -1,0 +1,71 @@
+<mxfile host="app.diagrams.net" agent="warehouse-queue-docs" version="24.7.17" type="device">
+  <diagram id="03-integrasi-schedule-antrian" name="03-integrasi-schedule-antrian">
+    <mxGraphModel dx="1600" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="Integrasi Schedule Pengiriman ↔ Antrian Truk" style="text;html=1;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="22" width="1000" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="Satu baris schedule mewakili satu truk. Antrian menautkan dirinya ke baris itu, menyalin snapshot rencana, lalu mengunci field yang berasal dari plan." style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="60" y="56" width="1400" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="PLANNED&lt;br&gt;rencana dibuat" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=15;fontStyle=1;fontColor=#0f172a;fillColor=#dbeafe;strokeColor=#3b82f6;" vertex="1" parent="1">
+          <mxGeometry x="100" y="190" width="210" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="LINKED&lt;br&gt;antrian aktif" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=15;fontStyle=1;fontColor=#0f172a;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="440" y="190" width="210" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="NO_SHOW&lt;br&gt;tidak datang&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;bisa LINKED bila datang ≤ 7 hari&lt;/span&gt;" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=15;fontStyle=1;fontColor=#0f172a;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="440" y="420" width="210" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="NO_SHOW_CLOSED&lt;br&gt;ditutup ADMIN" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=15;fontStyle=1;fontColor=#0f172a;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="840" y="420" width="230" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Antrian dibuat&lt;br&gt;scheduleItemId terisi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="Antrian BATAL → slot bebas" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;dashPattern=6 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n4" target="n3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="130" />
+              <mxPoint x="205" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="Lewat plannedFinish&lt;br&gt;+ grace 24 jam" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n3" target="n5">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="ADMIN menutup" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#dc2626;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n5" target="n6">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n11" value="QueueEntry (antrian aktif)&lt;br&gt;&lt;br&gt;• plannedStart / plannedFinish&lt;br&gt;• plannedPlateNumber&lt;br&gt;• plannedTruckType&lt;br&gt;• plannedCustomerName&lt;br&gt;• plannedTransporterName&lt;br&gt;• plannedDriverName&lt;br&gt;• plannedContainerNumbers" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="170" width="380" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="salinan snapshot plan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n4" target="n11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="233" />
+              <mxPoint x="1000" y="275" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n13" value="Aturan penautan&lt;br&gt;&lt;br&gt;• 1 baris = 1 truk; kolom qty sudah dihapus.&lt;br&gt;• Partial unique index: satu item hanya boleh punya satu antrian non-BATAL.&lt;br&gt;• Plat nomor dan customer dikunci selama antrian terhubung.&lt;br&gt;• Snapshot disalin server, bukan dari payload form; override tidak mengubah snapshot.&lt;br&gt;• Antrian BATAL mengembalikan item ke PLANNED." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="100" y="600" width="720" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="n14" value="Contoh variance (toleransi 15 menit)&lt;br&gt;&lt;br&gt;Plan mulai 08:00 → aktual 09:30 = terlambat 90 menit (tidak on-time).&lt;br&gt;Plan selesai 11:00 → aktual 12:10 = terlambat 70 menit (tidak on-time).&lt;br&gt;&lt;br&gt;Variance dihitung dari snapshot plan pada antrian, bukan dari plan&lt;br&gt;yang mungkin sudah diedit setelahnya." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="860" y="600" width="660" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="n15" value="Status item&lt;br&gt;&lt;br&gt;PLANNED → LINKED → (tetap LINKED sampai antrian selesai)&lt;br&gt;PLANNED → NO_SHOW → LINKED (datang terlambat)&lt;br&gt;NO_SHOW → NO_SHOW_CLOSED (ADMIN)&lt;br&gt;LINKED → PLANNED (antrian BATAL)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="100" y="790" width="720" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="n16" value="Yang tidak boleh terjadi&lt;br&gt;&lt;br&gt;• Dua antrian aktif untuk satu item.&lt;br&gt;• Menghapus schedule/item saat masih ada antrian yang menaut.&lt;br&gt;• Mengubah plat/customer antrian yang terhubung.&lt;br&gt;• Menutup NO_SHOW otomatis tanpa keputusan ADMIN." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="860" y="790" width="660" height="120" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

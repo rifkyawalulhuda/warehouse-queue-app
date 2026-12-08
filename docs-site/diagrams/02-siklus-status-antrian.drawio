@@ -1,0 +1,102 @@
+<mxfile host="app.diagrams.net" agent="warehouse-queue-docs" version="24.7.17" type="device">
+  <diagram id="02-siklus-status-antrian" name="02-siklus-status-antrian">
+    <mxGraphModel dx="1500" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="Siklus status antrian truk" style="text;html=1;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="22" width="900" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="Status bergerak maju satu langkah, bisa dikoreksi mundur satu langkah, dan berhenti di SELESAI atau BATAL." style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="60" y="56" width="1200" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="MENUNGGU" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=15;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="100" y="260" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="IN_WH" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=15;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="440" y="260" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="PROSES" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=15;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="780" y="260" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="SELESAI&lt;br&gt;loadingType wajib" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=15;fontStyle=1;fontColor=#0f172a;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="260" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="BATAL" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=15;fontStyle=1;fontColor=#0f172a;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="440" y="520" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="Job auto-complete&lt;br&gt;dijalankan tiap 1 jam" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=13;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="90" width="300" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="Awal antrian" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=11;fontColor=#334155;fillColor=#ffffff;strokeColor=#cbd5e1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="175" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n9" target="n3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="Panggil + gate&lt;br&gt;inWhTime" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="Mulai kerja&lt;br&gt;startTime" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n5" target="n6">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="Koreksi mundur" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n5" target="n4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="885" y="440" />
+              <mxPoint x="545" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="Koreksi mundur" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n4" target="n3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="500" />
+              <mxPoint x="205" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" value="Batal + alasan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#dc2626;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n3" target="n7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="205" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#dc2626;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.72;exitY=1;exitDx=0;exitDy=0;entryX=0.72;entryY=0;entryDx=0;entryDy=0;fontSize=11;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n4" target="n7">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" value="createdAt &amp;gt; 3 hari → tutup paksa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7c3aed;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;fontColor=#475569;labelBackgroundColor=#ffffff" edge="1" parent="1" source="n8" target="n6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1230" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n19" value="Dampak ke schedule&lt;br&gt;&lt;br&gt;BATAL membebaskan slot schedule item&lt;br&gt;(status item kembali PLANNED).&lt;br&gt;Auto-complete tidak mengubah status item." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="450" y="90" width="380" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="n20" value="Aturan transisi&lt;br&gt;&lt;br&gt;• Maju: satu langkah ke kanan.&lt;br&gt;• Mundur: satu langkah (koreksi).&lt;br&gt;• Batal: hanya dari MENUNGGU / IN_WH.&lt;br&gt;• SELESAI dan BATAL bersifat final.&lt;br&gt;• Role apa pun tidak bisa mengubah status final." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="60" y="680" width="320" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="n21" value="Timestamp&lt;br&gt;&lt;br&gt;registerTime → inWhTime →&lt;br&gt;startTime → finishTime&lt;br&gt;&lt;br&gt;Diisi sekali saat transisi pertama kali.&lt;br&gt;Koreksi mundur tidak mengosongkan&lt;br&gt;timestamp yang sudah tercatat." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="410" y="680" width="320" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="n22" value="Auto-complete&lt;br&gt;&lt;br&gt;Memicu bila createdAt &amp;gt; 3 hari dan status&lt;br&gt;masih MENUNGGU / IN_WH / PROSES.&lt;br&gt;&lt;br&gt;Memakai createdAt, bukan registerTime,&lt;br&gt;karena registerTime boleh di-backdate&lt;br&gt;maksimal 7 hari." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="760" y="680" width="320" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="n23" value="Catatan: transisi mundur tidak menghapus QueueLog. Setiap perubahan tetap tercatat sebagai STATUS_CHANGE dengan aktor dan waktunya." style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="60" y="900" width="1320" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,17 @@
+{
+  "name": "warehouse-queue-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dokumentasi VitePress untuk Warehouse Queue App",
+  "scripts": {
+    "docs:dev": "vitepress dev",
+    "docs:build": "vitepress build",
+    "docs:preview": "vitepress preview",
+    "docs:diagrams": "node scripts/build-diagrams.mjs && node scripts/export-diagrams.mjs",
+    "diagrams:export": "node scripts/export-diagrams.mjs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}

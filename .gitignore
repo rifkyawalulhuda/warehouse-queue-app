@@ -52,3 +52,11 @@ backups/
 
 # Generated export files
 backend/exports/
+
+# VitePress cache
+docs-site/.vitepress/cache/
+docs-site/.vitepress/dist/
+
+# Agent screenshots
+.openchamber/
+

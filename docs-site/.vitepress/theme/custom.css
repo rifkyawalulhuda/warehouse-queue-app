@@ -1,0 +1,188 @@
+/**
+ * Tema dokumentasi Warehouse Queue.
+ * Palet: slate gelap untuk struktur, oranye safety untuk aksi dan penanda.
+ */
+
+:root {
+  --vp-c-brand-1: #c2410c;
+  --vp-c-brand-2: #ea580c;
+  --vp-c-brand-3: #f97316;
+  --vp-c-brand-soft: rgba(234, 88, 12, 0.14);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #ea580c 10%, #f59e0b 55%, #38bdf8 100%);
+  --vp-home-hero-image-background-image: none;
+  --vp-home-hero-image-filter: none;
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: #c2410c;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: #ea580c;
+  --vp-button-brand-active-bg: #9a3412;
+
+  --vp-custom-block-tip-border: #0ea5e9;
+  --vp-custom-block-tip-bg: rgba(14, 165, 233, 0.08);
+}
+
+.dark {
+  --vp-c-brand-1: #fb923c;
+  --vp-c-brand-2: #f97316;
+  --vp-c-brand-3: #ea580c;
+  --vp-c-brand-soft: rgba(251, 146, 60, 0.16);
+
+  --vp-button-brand-bg: #ea580c;
+  --vp-button-brand-hover-bg: #f97316;
+  --vp-button-brand-active-bg: #c2410c;
+
+  --vp-custom-block-tip-border: #38bdf8;
+  --vp-custom-block-tip-bg: rgba(56, 189, 248, 0.1);
+}
+
+/* ---------- Tipografi dan ritme bacaan ---------- */
+
+.vp-doc h1 {
+  letter-spacing: -0.02em;
+}
+
+.vp-doc h2 {
+  margin-top: 2.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc h3 {
+  margin-top: 1.9rem;
+}
+
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.75;
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.vp-doc tr:nth-child(2n) {
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc th {
+  background: var(--vp-c-bg-alt);
+  font-weight: 600;
+}
+
+/* ---------- Blok kustom ---------- */
+
+.vp-doc .custom-block {
+  border-radius: 10px;
+}
+
+.vp-doc .custom-block-title {
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Halaman beranda ---------- */
+
+.VPHero .name {
+  font-weight: 800;
+}
+
+.VPHero .text {
+  max-width: 42rem;
+  letter-spacing: -0.02em;
+}
+
+.VPHero .tagline {
+  max-width: 40rem;
+  line-height: 1.6;
+}
+
+.VPFeatures .box {
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.VPFeatures .box:hover {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-2px);
+}
+
+/* Kartu tautan buatan sendiri di halaman markdown */
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.doc-card {
+  display: block;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.doc-card:hover {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-alt);
+}
+
+.doc-card strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--vp-c-text-1);
+}
+
+.doc-card span {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+}
+
+/* Label kecil untuk langkah atau kategori */
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--vp-c-brand-1);
+}
+
+/* Tabel pembanding plan vs aktual */
+.vp-doc .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.85rem;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .legend span::before {
+  content: '';
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.4rem;
+  border-radius: 3px;
+  background: var(--legend-color, var(--vp-c-brand-1));
+  vertical-align: -0.05rem;
+}
+
+@media (max-width: 640px) {
+  .vp-doc table {
+    font-size: 0.82rem;
+  }
+}

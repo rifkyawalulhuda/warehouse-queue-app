@@ -1,4 +1,20 @@
-# Windows Local Server Scripts
+# Warehouse Queue App
+
+Aplikasi antrian truk gudang: registrasi truk, panggilan gate, schedule pengiriman, picking progress, transaksi pekerjaan, dan laporan harian.
+
+## Dokumentasi
+
+Dokumentasi lengkap ada di `docs-site/` (VitePress), berisi panduan pengguna, panduan IT, dan diagram alur draw.io.
+
+```bash
+cd docs-site
+npm install
+npm run docs:dev
+```
+
+Buka `http://localhost:5173/`. Detail struktur dan perintah ada di `docs-site/README.md`.
+
+## Windows Local Server Scripts
 
 File:
 - `start-local-server.bat`
