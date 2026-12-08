@@ -138,6 +138,96 @@ function applyHeaderStyle(worksheet) {
   worksheet.views = [{ state: "frozen", ySplit: 1 }];
 }
 
+const QUEUE_HEADER_ACTUAL_FILL = "FFECEFF1"; // abu-abu terang
+const QUEUE_HEADER_PLAN_FILL = "FF1B5E20"; // hijau tua
+const QUEUE_HEADER_FONT = "FF263238";
+const QUEUE_HEADER_BORDER = "FFB0BEC5";
+const COLOR_LATE = "FFC62828"; // merah: terlambat
+const COLOR_EARLY = "FF2E7D32"; // hijau: lebih awal
+
+// Header export Antrian Truk: blok aktual abu-abu, blok plan hijau tua dengan
+// garis pemisah tebal, plus autofilter dan header yang bisa ditumpuk.
+function applyQueueHeaderStyling(worksheet, planStartColumn) {
+  const headerRow = worksheet.getRow(1);
+  headerRow.height = 34;
+  headerRow.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
+
+  headerRow.eachCell({ includeEmpty: true }, (cell, colNumber) => {
+    const border = { bottom: { style: "thin", color: { argb: QUEUE_HEADER_BORDER } } };
+    if (colNumber >= planStartColumn) {
+      cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: QUEUE_HEADER_PLAN_FILL } };
+      cell.font = { bold: true, size: 11, color: { argb: "FFFFFFFF" } };
+      cell.border =
+        colNumber === planStartColumn
+          ? { ...border, left: { style: "medium", color: { argb: QUEUE_HEADER_PLAN_FILL } } }
+          : border;
+    } else {
+      cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: QUEUE_HEADER_ACTUAL_FILL } };
+      cell.font = { bold: true, size: 11, color: { argb: QUEUE_HEADER_FONT } };
+      cell.border = border;
+    }
+  });
+
+  worksheet.autoFilter = {
+    from: { row: 1, column: 1 },
+    to: { row: 1, column: worksheet.columnCount },
+  };
+  worksheet.views = [{ state: "frozen", ySplit: 1 }];
+
+  // Garis pemisah tipis di seluruh kolom pertama blok plan, supaya mata bisa
+  // mengikuti batas antara data aktual dan data rencana saat menggulir.
+  worksheet.getColumn(planStartColumn).border = {
+    left: { style: "thin", color: { argb: QUEUE_HEADER_PLAN_FILL } },
+  };
+}
+
+// Tanda +/- eksplisit pada sel variance, ditambah warna sebagai penegas.
+// Warna tidak berdiri sendiri: angkanya tetap membawa tanda.
+function applyQueueVarianceStyling(worksheet, firstColumn, lastColumn, lastRow) {
+  if (lastRow < 2) return;
+  const first = worksheet.getColumn(firstColumn);
+  const last = worksheet.getColumn(lastColumn);
+  for (let col = firstColumn; col <= lastColumn; col += 1) {
+    worksheet.getColumn(col).numFmt = "+0;-0;0";
+  }
+  worksheet.addConditionalFormatting({
+    ref: `${first.letter}2:${last.letter}${lastRow}`,
+    rules: [
+      {
+        type: "cellIs",
+        operator: "greaterThan",
+        formulae: ["0"],
+        priority: 2,
+        style: { font: { color: { argb: COLOR_LATE }, bold: true } },
+      },
+      {
+        type: "cellIs",
+        operator: "lessThan",
+        formulae: ["0"],
+        priority: 3,
+        style: { font: { color: { argb: COLOR_EARLY } } },
+      },
+    ],
+  });
+}
+
+// Status plan diwarnai hanya sebagai penegas; teks statusnya tetap terbaca.
+function applyQueuePlanStatusStyling(worksheet, column, lastRow) {
+  if (lastRow < 2) return;
+  const letter = worksheet.getColumn(column).letter;
+  worksheet.addConditionalFormatting({
+    ref: `${letter}2:${letter}${lastRow}`,
+    rules: [
+      {
+        type: "expression",
+        formulae: [`NOT(ISERROR(SEARCH("NO_SHOW",$${letter}2)))`],
+        priority: 4,
+        style: { font: { color: { argb: COLOR_LATE }, bold: true } },
+      },
+    ],
+  });
+}
+
 /* ------------------------------------------------------------------ */
 /* Builder per jenis export                                            */
 /* ------------------------------------------------------------------ */
@@ -275,6 +365,13 @@ function buildQueueWorkbook(entries) {
       category: mapQueueCategory(entry.category),
     });
   });
+
+  // Blok plan mulai kolom 27 (Driver Plan). Kolom 31-32 adalah estimasi start
+  // dan finish yang sengaja berdampingan.
+  applyQueueHeaderStyling(worksheet, 27);
+  const queueLastRow = worksheet.rowCount;
+  applyQueueVarianceStyling(worksheet, 33, 34, queueLastRow);
+  applyQueuePlanStatusStyling(worksheet, 35, queueLastRow);
 
   return workbook;
 }
