@@ -15,13 +15,18 @@ import {
   Settings2,
   ChevronDown,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  BookOpen,
+  ExternalLink
 } from 'lucide-vue-next'
 
 const route = useRoute()
 const { user } = useAuth()
 const sidebarOpen = ref(true)
 const isMobile = ref(false)
+
+// Tautan dokumentasi (VitePress) di bagian bawah sidebar.
+const docsUrl = import.meta.env.VITE_DOCS_URL || 'https://rifkyawalulhuda.github.io/warehouse-queue-app/'
 
 type NavItem = {
   name: string
@@ -239,6 +244,21 @@ watch(
           </router-link>
         </template>
       </nav>
+
+      <div class="shrink-0 border-t border-border/70 p-4">
+        <a
+          :href="docsUrl"
+          target="_blank"
+          rel="noopener"
+          title="Dokumentasi"
+          class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-muted-foreground transition-all hover:bg-accent/70 hover:text-accent-foreground"
+          :class="{ 'justify-center': !sidebarOpen }"
+        >
+          <BookOpen :size="20" />
+          <span v-if="sidebarOpen" class="flex-1 text-left">Dokumentasi</span>
+          <ExternalLink v-if="sidebarOpen" :size="14" class="opacity-60" />
+        </a>
+      </div>
     </aside>
 
     <div class="relative flex flex-1 flex-col overflow-hidden">

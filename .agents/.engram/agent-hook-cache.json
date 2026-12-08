@@ -2972,7 +2972,7 @@
       "host": "opencode",
       "cwd": "E:\\Github\\warehouse-queue-app",
       "sessionId": "ses_dab0ea330ffeV7ueqTIk38hXUf",
-      "promptHash": "d5cb4038404a8e5145a1ec651a028cf56f816ceac49247df0d3ab385bb2f283d",
+      "promptHash": "5b8d6a4dcb9ae9d9990b88b8a0a75fa38f5b4c57238f16394d9bbbc9b6c9d58a",
       "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
     },
     "opencode:70df3cd322b4f08bc698605282a62129209897f5fe7c5dfacf385db9e6ec9398:ses_aut_8913f015-8571-4cfa-893e-0fe263699dc7": {
@@ -3162,6 +3162,20 @@
       "cwd": "E:\\Github\\warehouse-queue-app",
       "sessionId": "ses_aut_ab4ddc92-e34c-4474-81a0-a2420b799cef",
       "promptHash": "80c3bc7552e3ccbb1c33f4f35c678615e9e28195cd72387d45d3e4f244818e9d",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:70df3cd322b4f08bc698605282a62129209897f5fe7c5dfacf385db9e6ec9398:ses_aut_53d465a8-2c70-4aa1-b774-d682933abeb1": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\warehouse-queue-app",
+      "sessionId": "ses_aut_53d465a8-2c70-4aa1-b774-d682933abeb1",
+      "promptHash": "385982c3288567470329310a458f206e26d19137ae2e06dd7cda7909ae37796f",
+      "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
+    },
+    "opencode:70df3cd322b4f08bc698605282a62129209897f5fe7c5dfacf385db9e6ec9398:ses_aut_7bba70da-fe53-439f-a6c3-b54bc404c64f": {
+      "host": "opencode",
+      "cwd": "E:\\Github\\warehouse-queue-app",
+      "sessionId": "ses_aut_7bba70da-fe53-439f-a6c3-b54bc404c64f",
+      "promptHash": "c297fbc445335cddd16449305b912b183c12065f18f0eccb3d15be7a31a5bc17",
       "routedSignature": "4261bcac0d01331dcb1713f7ef73a6c7e68d34116d9728f20248106876586631"
     }
   }
