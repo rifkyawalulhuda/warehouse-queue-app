@@ -81,6 +81,26 @@ function formatMinutesHuman(value) {
   return `${minutes} menit`;
 }
 
+// Selisih estimasi vs aktual dalam bahasa sehari-hari.
+// Positif = terlambat, negatif = lebih awal, nol = on time.
+function formatVarianceHuman(value) {
+  if (value === null || value === undefined || value === "") return "-";
+  const total = Number(value);
+  if (!Number.isFinite(total)) return "-";
+  if (total === 0) return "On time";
+  const prefix = total > 0 ? "Terlambat" : "Lebih awal";
+  const abs = Math.abs(total);
+  const days = Math.floor(abs / 1440);
+  const hours = Math.floor((abs % 1440) / 60);
+  const minutes = abs % 60;
+  const parts = [];
+  if (days > 0) parts.push(`${days} hari`);
+  if (hours > 0) parts.push(`${hours} jam`);
+  if (minutes > 0) parts.push(`${minutes} menit`);
+  if (!parts.length) return `${prefix} kurang dari 1 menit`;
+  return `${prefix} ${parts.join(" ")}`;
+}
+
 function formatPercentage(value) {
   const num = Number(value ?? 0);
   if (!Number.isFinite(num)) return "0%";
@@ -181,34 +201,34 @@ function applyQueueHeaderStyling(worksheet, planStartColumn) {
   };
 }
 
-// Tanda +/- eksplisit pada sel variance, ditambah warna sebagai penegas.
-// Warna tidak berdiri sendiri: angkanya tetap membawa tanda.
-function applyQueueVarianceStyling(worksheet, firstColumn, lastColumn, lastRow) {
-  if (lastRow < 2) return;
-  const first = worksheet.getColumn(firstColumn);
-  const last = worksheet.getColumn(lastColumn);
-  for (let col = firstColumn; col <= lastColumn; col += 1) {
-    worksheet.getColumn(col).numFmt = "+0;-0;0";
+// Selisih ditampilkan sebagai kalimat ("Terlambat 1 jam 30 menit"), jadi
+// penegas warnanya memakai isi teks, bukan angka. Kolom angka tersembunyi
+// tetap diberi format tanda agar konsisten saat dibuka.
+function applyVarianceStyling(worksheet, textColumns, numericColumns, lastRow) {
+  for (const colNumber of numericColumns) {
+    worksheet.getColumn(colNumber).numFmt = "+0;-0;0";
   }
-  worksheet.addConditionalFormatting({
-    ref: `${first.letter}2:${last.letter}${lastRow}`,
-    rules: [
-      {
-        type: "cellIs",
-        operator: "greaterThan",
-        formulae: ["0"],
-        priority: 2,
-        style: { font: { color: { argb: COLOR_LATE }, bold: true } },
-      },
-      {
-        type: "cellIs",
-        operator: "lessThan",
-        formulae: ["0"],
-        priority: 3,
-        style: { font: { color: { argb: COLOR_EARLY } } },
-      },
-    ],
-  });
+  if (lastRow < 2) return;
+  for (const colNumber of textColumns) {
+    const letter = worksheet.getColumn(colNumber).letter;
+    worksheet.addConditionalFormatting({
+      ref: `${letter}2:${letter}${lastRow}`,
+      rules: [
+        {
+          type: "expression",
+          formulae: [`NOT(ISERROR(SEARCH("Terlambat",$${letter}2)))`],
+          priority: 2,
+          style: { font: { color: { argb: COLOR_LATE }, bold: true } },
+        },
+        {
+          type: "expression",
+          formulae: [`NOT(ISERROR(SEARCH("Lebih awal",$${letter}2)))`],
+          priority: 3,
+          style: { font: { color: { argb: COLOR_EARLY } } },
+        },
+      ],
+    });
+  }
 }
 
 // Status plan diwarnai hanya sebagai penegas; teks statusnya tetap terbaca.
@@ -310,9 +330,13 @@ function buildQueueWorkbook(entries) {
     { header: "Transporter Plan", key: "plannedTransporterName", width: 22 },
     { header: "Estimasi Start Plan", key: "plannedStart", width: 20 },
     { header: "Estimasi Finish Plan", key: "plannedFinish", width: 20 },
-    { header: "Variance Kedatangan (mnt)", key: "varianceArrival", width: 24 },
-    { header: "Variance Selesai (mnt)", key: "varianceFinish", width: 22 },
+    { header: "Selisih Kedatangan", key: "varianceArrivalText", width: 26 },
+    { header: "Selisih Selesai", key: "varianceFinishText", width: 26 },
     { header: "Status Plan", key: "scheduleItemStatus", width: 16 },
+    // Kolom angka tersembunyi: tetap bisa disortir di Excel tanpa mengganggu
+    // tampilan blok plan. Disembunyikan, bukan dihapus.
+    { header: "Selisih Kedatangan (mnt)", key: "varianceArrival", width: 24, hidden: true },
+    { header: "Selisih Selesai (mnt)", key: "varianceFinish", width: 22, hidden: true },
   ];
   applyHeaderStyle(worksheet);
 
@@ -348,11 +372,13 @@ function buildQueueWorkbook(entries) {
       pickerEmployeeName: entry.pickerEmployee?.name || "-",
       registerTime: formatDateTimeDmy(entry.registerTime),
       plannedStart: formatDateTimeDmy(plan.plannedStart),
+      varianceArrivalText: formatVarianceHuman(plan.varianceArrival),
       varianceArrival: plan.varianceArrival ?? "-",
       inWhTime: formatDateTimeDmy(entry.inWhTime),
       startTime: formatDateTimeDmy(entry.startTime),
       finishTime: formatDateTimeDmy(entry.finishTime),
       plannedFinish: formatDateTimeDmy(plan.plannedFinish),
+      varianceFinishText: formatVarianceHuman(plan.varianceFinish),
       varianceFinish: plan.varianceFinish ?? "-",
       slaWaitingMinutes: formatMinutesHuman(entry.slaWaitingMinutes),
       slaInWhProcessMinutes: formatMinutesHuman(entry.slaInWhProcessMinutes),
@@ -366,11 +392,12 @@ function buildQueueWorkbook(entries) {
     });
   });
 
-  // Blok plan mulai kolom 27 (Driver Plan). Kolom 31-32 adalah estimasi start
-  // dan finish yang sengaja berdampingan.
+  // Blok plan mulai kolom 27 (Driver Plan). Kolom 31-32 estimasi start-finish,
+  // 33-34 selisih dalam bahasa sehari-hari, 35 status plan, dan 36-37 angka
+  // selisih yang disembunyikan agar tetap bisa disortir.
   applyQueueHeaderStyling(worksheet, 27);
   const queueLastRow = worksheet.rowCount;
-  applyQueueVarianceStyling(worksheet, 33, 34, queueLastRow);
+  applyVarianceStyling(worksheet, [33, 34], [36, 37], queueLastRow);
   applyQueuePlanStatusStyling(worksheet, 35, queueLastRow);
 
   return workbook;
@@ -491,12 +518,6 @@ function buildScheduleWorkbook(schedules) {
 /* Report Schedule vs Aktual                                           */
 /* ------------------------------------------------------------------ */
 
-function varianceLabel(value) {
-  if (value === null || value === undefined) return "-";
-  if (value === 0) return "0";
-  return value > 0 ? `+${value}` : String(value);
-}
-
 function onTimeLabel(value) {
   if (value === null || value === undefined) return "-";
   return value ? "On Time" : "Terlambat";
@@ -562,12 +583,17 @@ function buildReportWorkbook(report) {
     { header: "Status Jadwal", key: "scheduleStatus", width: 16 },
     { header: "Register Aktual", key: "registerTime", width: 17 },
     { header: "Finish Aktual", key: "finishTime", width: 17 },
-    { header: "Variance Arrival (mnt)", key: "varianceArrival", width: 20 },
+    { header: "Selisih Kedatangan", key: "varianceArrival", width: 26 },
     { header: "On Time Arrival", key: "onTimeArrival", width: 16 },
-    { header: "Variance Finish (mnt)", key: "varianceFinish", width: 20 },
+    { header: "Selisih Selesai", key: "varianceFinish", width: 26 },
     { header: "On Time Finish", key: "onTimeFinish", width: 15 },
+    // Angka mentah disembunyikan agar kolom teks tetap bisa disortir.
+    { header: "Selisih Kedatangan (mnt)", key: "varianceArrivalMinutes", width: 24, hidden: true },
+    { header: "Selisih Selesai (mnt)", key: "varianceFinishMinutes", width: 22, hidden: true },
   ];
   planSheet.getRow(1).font = { bold: true };
+  planSheet.views = [{ state: "frozen", ySplit: 1 }];
+  planSheet.getRow(1).height = 30;
 
   (report.planRows || []).forEach((row) => {
     planSheet.addRow({
@@ -584,12 +610,18 @@ function buildReportWorkbook(report) {
       scheduleStatus: row.scheduleStatus,
       registerTime: formatDateTimeDmy(row.registerTime),
       finishTime: formatDateTimeDmy(row.finishTime),
-      varianceArrival: varianceLabel(row.varianceArrivalMinutes),
+      varianceArrival: formatVarianceHuman(row.varianceArrivalMinutes),
       onTimeArrival: onTimeLabel(row.isOnTimeArrival),
-      varianceFinish: varianceLabel(row.varianceFinishMinutes),
+      varianceFinish: formatVarianceHuman(row.varianceFinishMinutes),
       onTimeFinish: onTimeLabel(row.isOnTimeFinish),
+      varianceArrivalMinutes: row.varianceArrivalMinutes ?? "-",
+      varianceFinishMinutes: row.varianceFinishMinutes ?? "-",
     });
   });
+
+  // Selisih di sheet Plan: teks di kolom 14 & 16, angka mentah tersembunyi di
+  // kolom 18-19. Kolom 12-13 adalah waktu aktual dan tidak boleh diwarnai.
+  applyVarianceStyling(planSheet, [14, 16], [18, 19], planSheet.rowCount);
 
   const actualSheet = workbook.addWorksheet("Aktual");
   actualSheet.columns = [
@@ -609,12 +641,17 @@ function buildReportWorkbook(report) {
     { header: "Sumber", key: "source", width: 12 },
     { header: "Estimasi Start", key: "plannedStart", width: 17 },
     { header: "Estimasi Finish", key: "plannedFinish", width: 17 },
-    { header: "Variance Arrival (mnt)", key: "varianceArrival", width: 20 },
+    { header: "Selisih Kedatangan", key: "varianceArrival", width: 26 },
     { header: "On Time Arrival", key: "onTimeArrival", width: 16 },
-    { header: "Variance Finish (mnt)", key: "varianceFinish", width: 20 },
+    { header: "Selisih Selesai", key: "varianceFinish", width: 26 },
     { header: "On Time Finish", key: "onTimeFinish", width: 15 },
+    // Angka mentah disembunyikan agar kolom teks tetap bisa disortir.
+    { header: "Selisih Kedatangan (mnt)", key: "varianceArrivalMinutes", width: 24, hidden: true },
+    { header: "Selisih Selesai (mnt)", key: "varianceFinishMinutes", width: 22, hidden: true },
   ];
   actualSheet.getRow(1).font = { bold: true };
+  actualSheet.views = [{ state: "frozen", ySplit: 1 }];
+  actualSheet.getRow(1).height = 30;
 
   (report.actualRows || []).forEach((row) => {
     actualSheet.addRow({
@@ -634,12 +671,17 @@ function buildReportWorkbook(report) {
       source: row.isWalkIn ? "Walk-in" : "Schedule",
       plannedStart: formatDateTimeDmy(row.plannedStart),
       plannedFinish: formatDateTimeDmy(row.plannedFinish),
-      varianceArrival: varianceLabel(row.varianceArrivalMinutes),
+      varianceArrival: formatVarianceHuman(row.varianceArrivalMinutes),
       onTimeArrival: onTimeLabel(row.isOnTimeArrival),
-      varianceFinish: varianceLabel(row.varianceFinishMinutes),
+      varianceFinish: formatVarianceHuman(row.varianceFinishMinutes),
       onTimeFinish: onTimeLabel(row.isOnTimeFinish),
+      varianceArrivalMinutes: row.varianceArrivalMinutes ?? "-",
+      varianceFinishMinutes: row.varianceFinishMinutes ?? "-",
     });
   });
+
+  // Selisih di sheet Aktual: teks berwarna, angka mentah tersembunyi di kolom 21-22.
+  applyVarianceStyling(actualSheet, [17, 19], [21, 22], actualSheet.rowCount);
 
   return workbook;
 }
