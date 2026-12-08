@@ -181,21 +181,20 @@ function buildQueueWorkbook(entries) {
     };
   };
 
+  // Kolom plan dikelompokkan di ujung kanan supaya mudah dibaca berderet:
+  // Estimasi Start Plan dan Estimasi Finish Plan bersebelahan, bukan terpisah
+  // oleh kolom aktual.
   worksheet.columns = [
     { header: "No", key: "no", width: 6 },
     { header: "Tanggal", key: "date", width: 14 },
     { header: "Customer Name", key: "customerName", width: 28 },
     { header: "Driver Name", key: "driverName", width: 20 },
-    { header: "Driver Plan", key: "plannedDriverName", width: 20 },
     { header: "Driver Phone", key: "driverPhone", width: 18 },
     // Plat plan tidak dijadikan kolom terpisah: nilainya dijamin sama dengan
     // No Truck selama tautan ke schedule aktif (plat terkunci di kedua sisi).
     { header: "No Truck", key: "truckNumber", width: 16 },
-    { header: "Tipe Truk Plan", key: "plannedTruckType", width: 16 },
     { header: "No Container", key: "containerNumber", width: 18 },
-    { header: "Container Plan", key: "plannedContainerNumbers", width: 22 },
     { header: "Transporter", key: "transporter", width: 18 },
-    { header: "Transporter Plan", key: "plannedTransporterName", width: 22 },
     { header: "Notes", key: "notes", width: 24 },
     { header: "Notes from WH", key: "notesFromWh", width: 30 },
     { header: "Gate No", key: "gateNo", width: 12 },
@@ -203,22 +202,27 @@ function buildQueueWorkbook(entries) {
     { header: "Gate Warehouse", key: "gateWarehouse", width: 18 },
     { header: "Nama Tallyman", key: "pickerEmployeeName", width: 28 },
     { header: "Register Time", key: "registerTime", width: 20 },
-    { header: "Estimasi Start Plan", key: "plannedStart", width: 20 },
-    { header: "Variance Kedatangan (mnt)", key: "varianceArrival", width: 24 },
     { header: "In WH - Time", key: "inWhTime", width: 20 },
     { header: "Start", key: "startTime", width: 20 },
     { header: "Finish", key: "finishTime", width: 20 },
-    { header: "Estimasi Finish Plan", key: "plannedFinish", width: 20 },
-    { header: "Variance Selesai (mnt)", key: "varianceFinish", width: 22 },
     { header: "Total Waktu (Register → Finish)", key: "totalDuration", width: 28 },
     { header: "SLA Menunggu", key: "slaWaitingMinutes", width: 18 },
     { header: "SLA IN_WH + Proses", key: "slaInWhProcessMinutes", width: 22 },
     { header: "Time Remaining", key: "timeRemaining", width: 18 },
     { header: "Status", key: "status", width: 14 },
-    { header: "Status Plan", key: "scheduleItemStatus", width: 16 },
     { header: "Loading Type", key: "loadingType", width: 18 },
     { header: "Keterangan Batal", key: "cancelReason", width: 30 },
     { header: "Category", key: "category", width: 14 },
+    // Blok plan (kolom 27-35).
+    { header: "Driver Plan", key: "plannedDriverName", width: 20 },
+    { header: "Tipe Truk Plan", key: "plannedTruckType", width: 16 },
+    { header: "Container Plan", key: "plannedContainerNumbers", width: 22 },
+    { header: "Transporter Plan", key: "plannedTransporterName", width: 22 },
+    { header: "Estimasi Start Plan", key: "plannedStart", width: 20 },
+    { header: "Estimasi Finish Plan", key: "plannedFinish", width: 20 },
+    { header: "Variance Kedatangan (mnt)", key: "varianceArrival", width: 24 },
+    { header: "Variance Selesai (mnt)", key: "varianceFinish", width: 22 },
+    { header: "Status Plan", key: "scheduleItemStatus", width: 16 },
   ];
   applyHeaderStyle(worksheet);
 
@@ -507,6 +511,7 @@ function buildReportWorkbook(report) {
     { header: "Container", key: "containerNumbers", width: 24 },
     { header: "Sumber", key: "source", width: 12 },
     { header: "Estimasi Start", key: "plannedStart", width: 17 },
+    { header: "Estimasi Finish", key: "plannedFinish", width: 17 },
     { header: "Variance Arrival (mnt)", key: "varianceArrival", width: 20 },
     { header: "On Time Arrival", key: "onTimeArrival", width: 16 },
     { header: "Variance Finish (mnt)", key: "varianceFinish", width: 20 },
@@ -531,6 +536,7 @@ function buildReportWorkbook(report) {
       containerNumbers: (row.containerNumbers || []).join(", ") || "-",
       source: row.isWalkIn ? "Walk-in" : "Schedule",
       plannedStart: formatDateTimeDmy(row.plannedStart),
+      plannedFinish: formatDateTimeDmy(row.plannedFinish),
       varianceArrival: varianceLabel(row.varianceArrivalMinutes),
       onTimeArrival: onTimeLabel(row.isOnTimeArrival),
       varianceFinish: varianceLabel(row.varianceFinishMinutes),
